@@ -33,7 +33,16 @@ function carregar() {
     meds = JSON.parse(localStorage.getItem(KEY)); 
   } 
   catch(e) {}
-  if (!Array.isArray(meds)) { meds = EXEMPLO.map(m => ({ nome:m[0], apres:m[1], qtd:{ matinha:m[2], ipanema:m[3] } })); salvar(); }
+  if (!Array.isArray(meds)) { meds = EXEMPLO.map(m => (
+    { 
+      nome:m[0], apres:m[1], qtd:
+    { 
+      matinha:m[2], ipanema:m[3] 
+    } 
+  }
+  )); 
+  salvar(); 
+  }
 }
 
 function salvar() { 
@@ -42,12 +51,12 @@ function salvar() {
 }
 // Dispensações: cada registro guarda data, UBS, paciente, medicamento e quantidade.
 const lerDisp = () => { 
-  try { return JSON.parse(localStorage.getItem(KEY + '_disp')) || []; 
-
+  try { 
+    return JSON.parse(localStorage.getItem(KEY + '_disp')) || []; 
   } 
   catch(e) 
-  { return []; 
-
+  { 
+    return []; 
   } 
 };
 const gravarDisp = l => localStorage.setItem(KEY + '_disp', JSON.stringify(l));
