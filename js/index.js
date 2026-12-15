@@ -29,20 +29,37 @@ const EXEMPLO = [
 
 let meds;
 function carregar() {
-  try { meds = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  try { 
+    meds = JSON.parse(localStorage.getItem(KEY)); 
+  } 
+  catch(e) {}
   if (!Array.isArray(meds)) { meds = EXEMPLO.map(m => ({ nome:m[0], apres:m[1], qtd:{ matinha:m[2], ipanema:m[3] } })); salvar(); }
 }
 
-function salvar() { localStorage.setItem(KEY, JSON.stringify(meds)); localStorage.setItem(KEY + '_data', new Date().toISOString()); }
+function salvar() { 
+  localStorage.setItem(KEY, JSON.stringify(meds)); 
+  localStorage.setItem(KEY + '_data', new Date().toISOString()); 
+}
 // Dispensações: cada registro guarda data, UBS, paciente, medicamento e quantidade.
-const lerDisp = () => { try { return JSON.parse(localStorage.getItem(KEY + '_disp')) || []; } catch(e) { return []; } };
+const lerDisp = () => { 
+  try { return JSON.parse(localStorage.getItem(KEY + '_disp')) || []; 
+
+  } 
+  catch(e) 
+  { return []; 
+
+  } 
+};
 const gravarDisp = l => localStorage.setItem(KEY + '_disp', JSON.stringify(l));
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ordenados = () => meds.map((m, i) => ({ ...m, i })).sort((a, b) => norm(a.nome).localeCompare(norm(b.nome)));
-const dataAtualizacao = () => { const d = localStorage.getItem(KEY + '_data'); return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; };
+
+const dataAtualizacao = () => { 
+  const d = localStorage.getItem(KEY + '_data'); return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; 
+};
 // Logo: usa a imagem da pasta img/; se ainda não existir, mostra um espaço reservado.
 // Link do Google Maps (formato oficial "Maps URLs", não precisa de chave).
 const linkMapa = u => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(u.mapa);
@@ -99,8 +116,11 @@ function consultar(e) {
 
 } 
 
-function verTodos() { mostrar(ordenados(), `Todos os medicamentos (${meds.length})`); }
-function mostrar(l, titulo){
+function verTodos() { 
+  mostrar(ordenados(), `Todos os medicamentos (${meds.length})`); 
+}
+
+function mostrar(l, titulo) {
   const r = $('#res'); r.hidden = false;
   r.innerHTML = `<div class="cab"><span>${titulo}</span><button onclick="verTodos()">Ver lista completa</button></div>` + (l.length
     ? l.map(m => `<div class="item"><b>${esc(m.nome)}</b><span class="ap">${esc(m.apres)}</span>
@@ -154,10 +174,29 @@ function telaEstoque() {
   </div>`;
   $('#rod').innerHTML = `<a href="#">← Voltar para a consulta</a> · <a href="#" onclick="restaurar();return false">Restaurar dados de exemplo</a>`;
 }
-function mudarQtd(i, k, v){ meds[i].qtd[k] = Math.max(0, parseInt(v, 10) || 0); salvar(); }
-function remover(i){ if (confirm(`Remover "${meds[i].nome}" da lista?`)) { meds.splice(i, 1); salvar(); telaEstoque(); } }
-function adicionar(e){ e.preventDefault(); meds.push({ nome:$('#nn').value.trim(), apres:$('#na').value.trim(), qtd:{ matinha:0, ipanema:0 } }); salvar(); telaEstoque(); return false; }
-function restaurar(){ if (confirm('Voltar para os dados de exemplo? Quantidades e dispensações registradas serão apagadas.')) { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_disp'); carregar(); telaEstoque(); } }
+
+function mudarQtd(i, k, v) { 
+  meds[i].qtd[k] = Math.max(0, parseInt(v, 10) || 0); salvar(); 
+}
+
+function remover(i) { 
+  if (confirm(`Remover "${meds[i].nome}" da lista?`)) { meds.splice(i, 1); salvar(); telaEstoque(); } 
+} 
+
+function adicionar(e) { 
+  e.preventDefault(); 
+  meds.push({ nome:$('#nn').value.trim(), apres:$('#na').value.trim(), qtd:{ matinha:0, ipanema:0 } }); 
+  salvar(); 
+  telaEstoque(); 
+  return false; 
+}
+
+function restaurar() { 
+  if (confirm('Voltar para os dados de exemplo? Quantidades e dispensações registradas serão apagadas.')) 
+    { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_disp'); carregar(); telaEstoque(); 
+
+    } 
+  }
 const abas = atual => `<nav class="abas"><a href="#dispensar" class="${atual === 'dispensar' ? 'on' : ''}">Dispensar</a><a href="#estoque" class="${atual === 'estoque' ? 'on' : ''}">Atualizar estoque</a></nav>`;
 
 /* ---------------- Tela de dispensação ---------------- */
@@ -219,8 +258,18 @@ function dispensar(e) {
   return lembrarETela(nome, doc);
 }
 
-function lembrarETela(nome, doc){ sessionStorage.setItem('radam_pac_nome', nome); sessionStorage.setItem('radam_pac_doc', doc); telaDispensar(); return false; }
-function novoPaciente(){ sessionStorage.removeItem('radam_pac_nome'); sessionStorage.removeItem('radam_pac_doc'); aviso = ''; telaDispensar(); }
+function lembrarETela(nome, doc) { 
+  sessionStorage.setItem('radam_pac_nome', nome); 
+  sessionStorage.setItem('radam_pac_doc', doc); 
+  telaDispensar(); 
+  return false; 
+}
+
+function novoPaciente() { 
+  sessionStorage.removeItem('radam_pac_nome'); 
+  sessionStorage.removeItem('radam_pac_doc'); 
+  aviso = ''; telaDispensar(); 
+}
 
 function rota() { 
   carregar(); 
