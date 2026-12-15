@@ -67,7 +67,8 @@ const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 const ordenados = () => meds.map((m, i) => ({ ...m, i })).sort((a, b) => norm(a.nome).localeCompare(norm(b.nome)));
 
 const dataAtualizacao = () => { 
-  const d = localStorage.getItem(KEY + '_data'); return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; 
+  const d = localStorage.getItem(KEY + '_data'); 
+  return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; 
 };
 // Logo: usa a imagem da pasta img/; se ainda não existir, mostra um espaço reservado.
 // Link do Google Maps (formato oficial "Maps URLs", não precisa de chave).
