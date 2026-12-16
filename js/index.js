@@ -95,8 +95,8 @@ function telaConsulta() {
       </div>
     </div>
     <div class="equipe">
-      <b>Equipe da farmácia</b>
-      <nav aria-label="Equipe da farmácia">
+      <b>Equipe da unidade</b>
+      <nav aria-label="Equipe da unidade">
         <a href="#estoque"><span aria-hidden="true">📦</span> Atualizar estoque</a>
       </nav>
     </div>
@@ -124,7 +124,7 @@ function mostrar(l, titulo) {
   r.innerHTML = `<div class="cab"><span>${titulo}</span><button onclick="verTodos()">Ver lista completa</button></div>` + (l.length
     ? l.map(m => `<div class="item"><b>${esc(m.nome)}</b><span class="ap">${esc(m.apres)}</span>
         <div class="onde">${Object.entries(UBS).map(([k, u]) => m.qtd[k] > 0
-          ? `<div class="ubs sim">${u.nome}<span>✓ DISPONÍVEL</span></div>`
+          ? `<div class="ubs sim">${u.nome}<span>✓ DISPONÍVEL - ${m.qtd[k].toLocaleString('pt-BR')} un.</span></div>`
           : `<div class="ubs nao">${u.nome}<span>✕ EM FALTA</span></div>`).join('')}</div></div>`).join('')
     : `<div class="vazio">Nenhum medicamento encontrado com esse nome.<br>Ele pode não fazer parte da lista das UBSs — procure a unidade para orientação.</div>`);
 }
@@ -199,7 +199,9 @@ function adicionar(e) {
 function restaurar() { 
   if (confirm('Voltar para os dados de exemplo? As quantidades alteradas serão apagadas.')) 
     { 
-      localStorage.removeItem(KEY); carregar(); telaEstoque(); 
+      localStorage.removeItem(KEY); 
+      carregar(); 
+      telaEstoque(); 
     } 
   }
 
