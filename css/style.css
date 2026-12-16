@@ -88,15 +88,3 @@ td input{width:90px;padding:7px 9px;border:1px solid #cfd9dd;border-radius:8px;f
 .add{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .add input{flex:1 1 200px;padding:11px 13px;border:1px solid #cfd9dd;border-radius:10px;font:inherit}
 .add .btn{width:auto;margin:0;padding:11px 20px;font-size:.95rem}
-.abas{display:flex;gap:6px;margin-bottom:22px;border-bottom:2px solid var(--line)}
-.abas a{padding:10px 16px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-2px}
-.abas a.on{color:var(--teal);border-color:var(--teal)}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
-.form label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:5px}
-.form input,.form select{width:100%;padding:11px 13px;border:1px solid #cfd9dd;border-radius:10px;font:inherit;background:#fff}
-.form input:focus,.form select:focus{outline:2px solid var(--teal)}
-.form .larga{grid-column:1/-1}
-.aviso{padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:.92rem}
-.aviso.ok{background:var(--ok-l);color:#0d5a3e} .aviso.erro{background:var(--bad-l);color:#8a2318}
-.saldo{font-size:.85rem;color:var(--muted);margin-top:5px}
-h2.sub{font-size:1rem;margin:28px 0 8px}
