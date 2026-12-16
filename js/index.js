@@ -143,7 +143,8 @@ function especializados() {
 }
 
 function unidades() {
-  const o = document.createElement('div'); o.className = 'ov';
+  const o = document.createElement('div'); 
+  o.className = 'ov';
   o.innerHTML = `<div class="modal" role="dialog" aria-label="Unidades para retirada">
     <h2>Unidades para retirada</h2>
     ${Object.values(UBS).map(u => `<div class="item"><b>${u.nome}</b><span class="ap">${esc(u.end)}</span><br>
@@ -181,7 +182,8 @@ function mudarQtd(i, k, v) {
 }
 
 function remover(i) { 
-  if (confirm(`Remover "${meds[i].nome}" da lista?`)) { meds.splice(i, 1); salvar(); 
+  if (confirm(`Remover "${meds[i].nome}" da lista?`)) { meds.splice(i, 1); 
+  salvar(); 
   telaEstoque(); 
 } 
 } 
