@@ -31,9 +31,9 @@ let meds;
 let ultimaAtualizacao = null;
 
 async function carregar() {
-  const resposta = await fetch('api/medicamentos.json', { cache: 'no-store' });
-  if (!resposta.ok) throw new Error('Erro ' + resposta.status);
+  const resposta = await fetch('api/medicamentos.php', { cache: 'no-store' });
   const json = await resposta.json();
+  if (!json.ok) throw new Error(json.erro || 'Erro ' + resposta.status);
   meds = json.dados;
   ultimaAtualizacao = json.atualizado;
 }
