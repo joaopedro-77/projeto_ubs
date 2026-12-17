@@ -28,23 +28,14 @@ const EXEMPLO = [
 ];
 
 let meds;
-function carregar() {
-  try { 
-    meds = JSON.parse(localStorage.getItem(KEY)); 
-  } 
-  catch(e) {}
-  if (!Array.isArray(meds)) 
-    { 
-    meds = EXEMPLO.map(m => (
-    { 
-      nome:m[0], apres:m[1], qtd:
-    { 
-      matinha:m[2], ipanema:m[3] 
-    } 
-  }
-  )); 
-  salvar(); 
-  }
+let ultimaAtualizacao = null;
+
+async function carregar() {
+  const resposta = await fetch('api/medicamentos.json', { cache: 'no-store' });
+  if (!resposta.ok) throw new Error('Erro ' + resposta.status);
+  const json = await resposta.json();
+  meds = json.dados;
+  ultimaAtualizacao = json.atualizado;
 }
 
 function salvar() { 
@@ -56,9 +47,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ordenados = () => meds.map((m, i) => ({ ...m, i })).sort((a, b) => norm(a.nome).localeCompare(norm(b.nome)));
 
-const dataAtualizacao = () => { 
-  const d = localStorage.getItem(KEY + '_data'); 
-  return d ? new Date(d).toLocaleDateString('pt-BR') : '—'; 
+const dataAtualizacao = () => {
+  return ultimaAtualizacao ? new Date(ultimaAtualizacao).toLocaleDateString('pt-BR') : '—';
 };
 // Logo: usa a imagem da pasta img/; se ainda não existir, mostra um espaço reservado.
 // Link do Google Maps (formato oficial "Maps URLs", não precisa de chave).
@@ -110,7 +100,7 @@ function consultar(e) {
   const q = norm($('#busca').value).trim();
   const l = ordenados().filter(m => norm(m.nome + ' ' + m.apres).includes(q));
   mostrar(l, `${l.length} resultado(s) para “${esc($('#busca').value.trim())}”`);
-  $('#busca').oninput = () => { if ($('#busca').value.trim()) consultar(); };
+  $('#busca').oninput = () => { if ($('#busca').value.trim()) consultar();};
   return false;
 
 } 
@@ -205,11 +195,16 @@ function restaurar() {
     } 
   }
 
-function rota() { 
-  carregar(); 
-  const h = location.hash; 
-  h === '#estoque' ? telaEstoque() : telaConsulta(); 
-  window.scrollTo(0, 0); 
+async function rota() {
+  try {
+    await carregar();
+  } catch (e) {
+    $('#app').innerHTML = '<div class="adm">Não foi possível carregar os medicamentos. Tente novamente mais tarde.</div>';
+    return;
+  }
+  const h = location.hash;
+  h === '#estoque' ? telaEstoque() : telaConsulta();
+  window.scrollTo(0, 0);
 }
 
 window.addEventListener('hashchange', rota);
